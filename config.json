@@ -1,0 +1,21 @@
+{
+  "focal_length_px": 731.21177945,
+  "principal_point_px": [512, 256],
+  "image_size_hw": [512, 1024],
+  "translation_left_to_right_m": [-1, 0, 0],
+  "features_per_view": 500,
+  "descriptor_neighbors": 5,
+  "window_frames": 3,
+  "sigma": 0.001,
+  "optimizer_angle_scale_deg": 0.1,
+  "optimizer_max_evaluations": 120,
+  "optimizer_parameter_tolerance": 0.0001,
+  "optimizer_loss_tolerance": 1e-9,
+  "baseline_threshold_px": 0.75,
+  "baseline_iterations": 1200,
+  "baseline_confidence": 0.999,
+  "dropout_starts_zero_based": [45, 130, 215],
+  "dropout_lengths": [5, 15, 30],
+  "recovery_frames": 10,
+  "random_seed": 6419
+}

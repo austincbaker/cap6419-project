@@ -1,0 +1,37 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage{mathptmx,amsmath,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.58em}
+\pagestyle{empty}
+\begin{document}
+{\LARGE\bf Tracking stereo camera drift with the TESO objective\par}
+\vspace{.35em}
+{\large CAP 6419 \quad Individual project proposal\par}
+\vspace{.65em}
+
+\textbf{Selected paper.}
+Jaroslav Moravec, Radim \v{S}\'{a}ra, and Akihiro Sugimoto. \emph{TESO: Online Tracking of Essential Matrix by Stochastic Optimization.} Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), June 2026, pp.\ 28819--28827. \href{https://openaccess.thecvf.com/content/CVPR2026/papers/Moravec_TESO_Online_Tracking_of_Essential_Matrix_by_Stochastic_Optimization_CVPR_2026_paper.pdf}{Published proceedings paper}.
+
+\textbf{Research problem and contribution.}
+Small changes in the relative orientation of calibrated stereo cameras can make a fixed extrinsic calibration inaccurate. TESO uses Gaussian-weighted epipolar residuals to estimate drift from noisy candidate matches, with adaptive updates on the essential matrix manifold.
+
+\textbf{Component to implement.}
+I will implement TESO's bidirectional candidate-set objective (Eq.\ 4), build the essential matrix from three estimated rotation parameters and a fixed translation, and write a warm-started tracking loop in MATLAB. SIFT feature extraction, the numerical optimizer, and the five-point baseline will use library routines. I will verify the rotation and camera conventions on a synthetic stereo pair before using the benchmark.
+
+\textbf{Dataset and baseline.}
+Use the released \href{https://cmp.felk.cvut.cz/teso/}{CARLA--Drift dataset}. Develop on the first 100 frames of drive 140 and evaluate on the first 300 frames of drive 141. The fixed initial calibration is the paper's reference. The Hartley--Zisserman comparison estimates an essential matrix with calibrated five-point MSAC and recovers its rotation from the same feature candidates and trailing three-frame window.
+
+\textbf{Reproduction.}
+Recreate the rotation-versus-frame plot from Figure 1(a) and the per-axis rotation mean absolute error comparison in Table 1(a). Evaluate whether the simplified tracker improves over fixed calibration and whether the $Y$ rotation remains the hardest axis to estimate on the chosen clip.
+
+\textbf{Original experiment and ablation.}
+Remove all matches during three scheduled gaps of 5, 15, and 30 frames. Hold the last estimate during each gap and compare the peak geodesic rotation error and mean error over the first ten returning frames. Replace the Gaussian kernel with squared residuals under otherwise identical conditions to isolate the loss.
+
+\textbf{Compute and anticipated difficulties.}
+Budget 20--25 working hours, a laptop CPU, and MATLAB with Computer Vision Toolbox. No weights or training are required. Use HTTP byte ranges to obtain selected frames from the large archive. The main implementation risks are the Euler sign convention, weak observability around the $Y$ axis, and unreliable match windows. Address these with a synthetic geometry check, per-axis reporting, and a failure-case visualization.
+
+\textbf{Deliverables.}
+A CVPR-style report, figures, slides, numerical results, reproducible MATLAB code, and a README in one ZIP. The report will derive the relationships between calibrated coordinates, the epipolar constraint, relative pose, and baseline scale.
+\end{document}

@@ -1,0 +1,5 @@
+CARLA-Drift stereo calibration experiment
+Runtime: 10.3.0
+Feature and classical baseline backend: OpenCV 4.13.0 SIFT and five-point MSAC
+Development drive: 140, frames 000–099, MSAC updates 56/100
+Test drive: 141, frames 000–299, MSAC updates 163/300

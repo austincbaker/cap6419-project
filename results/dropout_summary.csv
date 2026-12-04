@@ -1,0 +1,7 @@
+first_missing_frame,duration_frames,method,peak_gap_error_deg,mean_recovery_error_deg
+45,5,TESO kernel,0.09615076,0.04810163
+45,5,Five-point MSAC,0.53322292,4.86502903
+130,15,TESO kernel,0.06606907,0.04639395
+130,15,Five-point MSAC,2.09650582,10.31295925
+215,30,TESO kernel,0.06532884,0.04407006
+215,30,Five-point MSAC,16.80923453,6.96390493

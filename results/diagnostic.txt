@@ -1,0 +1,1 @@
+Drive 141, frame 24, kernel rotation error 0.15903512 deg, 448/3256 unique tentative pairs within 0.75 px of the ground-truth epipolar line under the fixed-translation model.

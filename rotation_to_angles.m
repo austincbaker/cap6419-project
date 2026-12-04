@@ -1,0 +1,6 @@
+function angles = rotation_to_angles(R)
+% The tracker stays near identity, away from the Euler singularity.
+angles = [atan2d(R(3, 2), R(3, 3)), ...
+          atan2d(-R(3, 1), hypot(R(3, 2), R(3, 3))), ...
+          atan2d(R(2, 1), R(1, 1))];
+end
